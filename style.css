@@ -39,7 +39,7 @@ img { max-width: 100%; display: block; }
 .global-nav a:hover::after, .global-nav a.active::after { transform: scaleX(1); }
 .menu-toggle { display: none; border: 0; background: none; padding: 10px; }
 .menu-toggle span { width: 24px; height: 2px; background: var(--navy); display: block; margin: 5px; }
-.hero { position: relative; min-height: 510px; overflow: hidden; color: #fff; background-color: #17384e; background-image: url("assets/main-visual.jpg"); background-size: cover; background-position: center 52%; }
+.hero { position: relative; min-height: 510px; overflow: hidden; color: #fff; background-color: #17384e; background-image: url("assets/main-visual.png"); background-size: cover; background-position: center 52%; }
 /* 写真未配置時もレイアウトが崩れないよう、青系の背景を用意 */
 .hero-photo-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5, 27, 43, .78) 0%, rgba(5, 27, 43, .48) 43%, rgba(5, 27, 43, .08) 100%), linear-gradient(0deg, rgba(5, 27, 43, .18), transparent 55%); }
 .hero-photo-content { position: relative; z-index: 1; min-height: 505px; display: flex; align-items: center; padding-top: 55px; padding-bottom: 55px; }
