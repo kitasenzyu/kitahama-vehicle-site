@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="北浜車両が制作・公開するRealTrainMod向け作品の一覧です。">
+  <meta name="theme-color" content="#00acff">
+  <title>製品・作品一覧 | 北浜車両</title>
+  <link rel="icon" href="assets/kitahama-vehicle-wordmark.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="catalog">
+  <div class="topline"><div class="container topline-inner"><span>KITAHAMA EXPRESS RAILWAY GROUP</span><span class="topline-note">北浜急行電鉄グループ</span></div></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="北浜車両 ホーム"><img src="assets/kitahama-vehicle-wordmark.png" alt="北浜車両"><span class="brand-en">KITAHAMA VEHICLE</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="global-nav" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+      <nav class="global-nav" id="global-nav" aria-label="メインメニュー">
+        <a href="index.html">ホーム<span>HOME</span></a>
+        <a class="active" href="products.html">製品・作品<span>PRODUCTS</span></a>
+        <a href="index.html#news">お知らせ<span>NEWS</span></a>
+        <a href="index.html#about">北浜車両について<span>ABOUT</span></a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="page-title-section">
+      <div class="container">
+        <p class="eyebrow"><span></span> PRODUCTS & WORKS</p>
+        <h1>製品・作品一覧</h1>
+        <p>北浜車両が制作する作品をご紹介します。各作品の詳細から公開情報やダウンロード先をご確認いただけます。</p>
+      </div>
+    </section>
+    <section class="section catalog-section">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <div id="product-categories" class="product-categories" aria-label="カテゴリで絞り込む"></div>
+          <label class="product-search-label" for="product-search">作品を検索</label>
+          <input id="product-search" class="product-search" type="search" placeholder="作品名・MOD名など">
+        </div>
+        <div class="product-grid" id="product-list" aria-live="polite">
+          <p class="loading-message">作品情報を読み込んでいます...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand"><img src="assets/kitahama-vehicle-wordmark.png" alt="北浜車両"><span>KITAHAMA VEHICLE CO., LTD.</span></div>
+      <div class="footer-links"><a href="index.html">HOME</a><a href="products.html">PRODUCTS</a><a href="index.html#news">NEWS</a><a href="index.html#about">ABOUT</a></div>
+      <div class="footer-group">KITAHAMA EXPRESS RAILWAY GROUP</div>
+    </div>
+    <div class="footer-bottom"><div class="container"><span>© <span id="year"></span> KITAHAMA VEHICLE CO., LTD.</span><span>北浜車両・北浜急行電鉄は架空の企業です。</span></div></div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

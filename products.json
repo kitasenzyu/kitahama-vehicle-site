@@ -1,0 +1,36 @@
+[
+  {
+    "id": "conductor-stop-sign",
+    "name": "車掌用停止位置目標",
+    "category": "駅の設備パック",
+    "categoryEn": "REALTRAINMOD STATION FACILITIES PACK",
+    "description": "JRの駅で多く見られるタイプの車掌用停止位置目標を再現。",
+    "game": "Minecraft Java Edition",
+    "mod": "RealTrainMod",
+    "status": "preparing",
+    "statusLabel": "掲載準備中",
+    "featured": true,
+    "featuredOrder": 1,
+	"listImage": "assets/products/conductor-stop-sign-list.jpg",
+	"detailImage": "assets/products/conductor-stop-sign-detail.jpg",
+	"gallery": [
+  {
+    "src": "assets/products/conductor-stop-sign-01.jpg",
+    "caption": "全体"
+  },
+  {
+    "src": "assets/products/conductor-stop-sign-02.jpg",
+    "caption": "正面"
+  },
+  {
+    "src": "assets/products/conductor-stop-sign-03.jpg",
+    "caption": "取付部のディテール"
+  }
+],
+    "artTitle": "E531",
+    "artSubtitle": "SERIES / JOBAN LINE",
+    "sequence": "01 — 00",
+    "releaseUrl": "",
+    "updates": []
+  }
+]
