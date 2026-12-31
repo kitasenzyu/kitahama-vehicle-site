@@ -8,7 +8,7 @@
     "game": "Minecraft Java Edition",
     "mod": "RealTrainMod",
     "status": "preparing",
-    "statusLabel": "掲載準備中",
+    "statusLabel": "配布中",
     "featured": true,
     "featuredOrder": 1,
 	"listImage": "assets/products/車掌用停止位置目標/メイン.png",
@@ -21,8 +21,8 @@
 ],
     "artTitle": "",
     "artSubtitle": "",
-    "sequence": "01 — 00",
-    "releaseUrl": "",
+    "sequence": "",
+    "releaseUrl": "https://kitasenzyu.github.io/kitahama-vehicle-site/assets/products/車掌用停止位置目標/車掌用停止目標_Ver2.00.zip",
     "updates": []
   },
   {
@@ -34,7 +34,7 @@
     "game": "Minecraft Java Edition",
     "mod": "RealTrainMod",
     "status": "preparing",
-    "statusLabel": "掲載準備中",
+    "statusLabel": "配布中",
     "featured": true,
     "featuredOrder": 1,
 	"listImage": "assets/products/グリーン車位置案内/メイン.png",
@@ -48,7 +48,7 @@
     "artTitle": "",
     "artSubtitle": "",
     "sequence": "",
-    "releaseUrl": "",
+    "releaseUrl": "https://kitasenzyu.github.io/kitahama-vehicle-site/assets/products/グリーン車位置案内/グリーン車停車位置案内.zip",
     "updates": []
   }
 ]
