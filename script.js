@@ -325,8 +325,69 @@
     }
   }
 
+
+  async function loadNews() {
+    const dataUrl = new URL('./news.json', document.baseURI);
+    const response = await fetch(dataUrl, { cache: 'no-store' });
+    if (!response.ok) throw new Error(`news.json の読み込みに失敗しました (${response.status})`);
+    const items = await response.json();
+    if (!Array.isArray(items)) throw new Error('news.json はお知らせ情報の配列にしてください。');
+    return items;
+  }
+
+  async function renderNews() {
+    const target = document.getElementById('news-list');
+    if (!target) return;
+
+    try {
+      const items = await loadNews();
+      target.replaceChildren();
+
+      if (!items.length) {
+        const empty = make('div', 'news-empty');
+        empty.append(make('span', 'news-date', 'INFORMATION'));
+        empty.append(make('p', '', '現在、お知らせはありません。'));
+        empty.append(make('span', 'news-arrow', '—'));
+        target.append(empty);
+        return;
+      }
+
+      items.forEach((item) => {
+        const row = make('article', 'news-item');
+        row.append(make('time', 'news-date', item.date || ''));
+
+        const content = make('div', 'news-content');
+        const heading = make('h3');
+        if (item.url) {
+          const link = make('a', '', item.title || '詳細を見る');
+          link.href = item.url;
+          heading.append(link);
+        } else {
+          heading.textContent = escapeText(item.title || 'お知らせ');
+        }
+        content.append(heading);
+
+        if (item.description) {
+          content.append(make('p', '', item.description));
+        }
+
+        row.append(content);
+        target.append(row);
+      });
+    } catch (error) {
+      showMessage(
+        target,
+        `お知らせを読み込めませんでした。news.json が index.html と同じフォルダーにあるか確認してください。 (${error.message || error})`
+      );
+      console.error(error);
+    }
+  }
+
   const page = document.body.dataset.page;
-  if (page === 'home') renderHome();
+  if (page === 'home') {
+    renderHome();
+    renderNews();
+  }
   if (page === 'catalog') renderCatalog();
   if (page === 'detail') renderDetail();
 })();
