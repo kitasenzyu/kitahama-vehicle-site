@@ -261,107 +261,30 @@
     headingCopy.append(make('p', 'eyebrow', 'GALLERY'));
     headingCopy.append(make('h2', '', '画像ギャラリー'));
     heading.append(headingCopy);
-    heading.append(make('p', 'section-intro', `${entries.length}枚の画像を掲載しています。画像を選択すると拡大表示できます。`));
+    heading.append(make('p', 'section-intro', `${entries.length}枚の画像を掲載しています。`));
     section.append(heading);
 
     const grid = make('div', 'product-gallery-grid');
-    const dialog = make('dialog', 'product-gallery-lightbox');
-    dialog.setAttribute('aria-label', `${item.name}の画像拡大表示`);
 
-    const panel = make('div', 'product-gallery-lightbox-panel');
-    const topbar = make('div', 'product-gallery-lightbox-topbar');
-    const closeButton = make('button', 'product-gallery-close', '×');
-    closeButton.type = 'button';
-    closeButton.setAttribute('aria-label', '拡大表示を閉じる');
-    topbar.append(closeButton);
-    panel.append(topbar);
-
-    const stage = make('div', 'product-gallery-lightbox-stage');
-    const previousButton = make('button', 'product-gallery-nav product-gallery-previous', '‹');
-    previousButton.type = 'button';
-    previousButton.setAttribute('aria-label', '前の画像');
-    const fullImage = make('img', 'product-gallery-full-image');
-    fullImage.alt = '';
-    const nextButton = make('button', 'product-gallery-nav product-gallery-next', '›');
-    nextButton.type = 'button';
-    nextButton.setAttribute('aria-label', '次の画像');
-    stage.append(previousButton, fullImage, nextButton);
-    panel.append(stage);
-
-    const footer = make('div', 'product-gallery-lightbox-footer');
-    const caption = make('p', 'product-gallery-lightbox-caption');
-    const counter = make('p', 'product-gallery-lightbox-counter');
-    counter.setAttribute('aria-live', 'polite');
-    footer.append(caption, counter);
-    panel.append(footer);
-    dialog.append(panel);
-
-    let currentIndex = 0;
-    let lastTrigger = null;
-
-    function showImage(index) {
-      currentIndex = (index + entries.length) % entries.length;
-      const entry = entries[currentIndex];
-      fullImage.src = new URL(entry.src, document.baseURI).href;
-      fullImage.alt = entry.alt;
-      caption.textContent = entry.caption;
-      caption.hidden = !entry.caption;
-      counter.textContent = `${currentIndex + 1} / ${entries.length}`;
-      const hasMultiple = entries.length > 1;
-      previousButton.hidden = !hasMultiple;
-      nextButton.hidden = !hasMultiple;
-    }
-
-    function openImage(index, trigger) {
-      lastTrigger = trigger;
-      showImage(index);
-      if (!dialog.open) dialog.showModal();
-    }
-
-    function closeGallery() {
-      if (dialog.open) dialog.close();
-    }
-
-    previousButton.addEventListener('click', () => showImage(currentIndex - 1));
-    nextButton.addEventListener('click', () => showImage(currentIndex + 1));
-    closeButton.addEventListener('click', closeGallery);
-    dialog.addEventListener('click', (event) => {
-      if (event.target === dialog) closeGallery();
-    });
-    dialog.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowLeft' && entries.length > 1) {
-        event.preventDefault();
-        showImage(currentIndex - 1);
-      } else if (event.key === 'ArrowRight' && entries.length > 1) {
-        event.preventDefault();
-        showImage(currentIndex + 1);
-      }
-    });
-    dialog.addEventListener('close', () => {
-      if (lastTrigger && lastTrigger.isConnected) lastTrigger.focus();
-    });
-
-    entries.forEach((entry, index) => {
+    entries.forEach((entry) => {
       const figure = make('figure', 'product-gallery-item');
-      const button = make('button', 'product-gallery-thumb');
-      button.type = 'button';
-      button.setAttribute('aria-label', `${entry.alt}を拡大表示`);
-      const image = make('img');
+      const image = make('img', 'product-gallery-image');
       image.src = new URL(entry.src, document.baseURI).href;
       image.alt = entry.alt;
       image.loading = 'lazy';
+      image.decoding = 'async';
       image.addEventListener('error', () => {
         figure.remove();
       }, { once: true });
-      button.append(image);
-      button.addEventListener('click', () => openImage(index, button));
-      figure.append(button);
-      if (entry.caption) figure.append(make('figcaption', 'product-gallery-caption', entry.caption));
+
+      figure.append(image);
+      if (entry.caption) {
+        figure.append(make('figcaption', 'product-gallery-caption', entry.caption));
+      }
       grid.append(figure);
     });
 
     section.append(grid);
-    section.append(dialog);
     return section;
   }
 
