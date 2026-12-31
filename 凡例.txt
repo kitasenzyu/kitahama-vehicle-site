@@ -1,0 +1,2 @@
+status: preparing/available
+statusLabel: 掲載準備中/配布中
