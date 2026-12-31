@@ -306,3 +306,32 @@ img { max-width: 100%; display: block; }
   .product-gallery-heading .section-intro { margin-top: 10px; }
   .product-gallery-grid { grid-template-columns: 1fr; gap: 16px; }
 }
+
+/* News list loaded from news.json */
+.news-list { min-width: 0; }
+.news-item {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 20px;
+  padding: 18px 5px;
+  border-top: 1px solid #cfdae1;
+}
+.news-item:last-child { border-bottom: 1px solid #cfdae1; }
+.news-item .news-date { padding-top: 3px; }
+.news-content h3 {
+  color: var(--navy);
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0 0 6px;
+}
+.news-content h3 a { color: inherit; text-decoration: none; }
+.news-content h3 a:hover { color: var(--blue-dark); text-decoration: underline; }
+.news-content p {
+  color: #60717d;
+  font-size: 11px;
+  line-height: 1.9;
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .news-item { grid-template-columns: 1fr; gap: 6px; }
+}
