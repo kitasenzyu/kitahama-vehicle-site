@@ -214,6 +214,8 @@ img { max-width: 100%; display: block; }
 .detail-section { padding-top: 55px; }
 .product-detail-layout { display: grid; grid-template-columns: minmax(300px, .9fr) minmax(0, 1.1fr); border: 1px solid var(--line); background: #fff; }
 .product-detail-layout > .product-art { min-height: 420px; }
+.product-detail-layout > .product-art:has(.product-art-image)::before,
+.product-detail-layout > .product-art:has(.product-art-image)::after { display: none; }
 .product-detail-info { align-self: center; padding: 42px clamp(25px, 5vw, 62px); }
 .product-detail-info h1 { color: var(--navy); font-size: clamp(24px, 3vw, 32px); line-height: 1.5; margin: 0 0 18px; }
 .product-detail-info .product-description { font-size: 13px; }
