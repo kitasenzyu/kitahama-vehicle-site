@@ -73,11 +73,8 @@
   }
 
   function artwork(item, number, isFeatured = false, imageType = 'list') {
+    // 製品画像には装飾ラベルやフッターを重ねず、画像だけを表示します。
     const art = make('div', 'product-art');
-    const label = make('div', 'product-art-label');
-    label.textContent = `${isFeatured ? 'FEATURED WORK' : 'WORK'} / ${String(number || item.featuredOrder || 1).padStart(3, '0')}`;
-    art.append(label);
-
     const imagePath = artworkImagePath(item, imageType);
     if (imagePath) {
       const image = make('img', 'product-art-image');
@@ -91,14 +88,8 @@
     } else {
       appendArtworkPlaceholder(art, item);
     }
-
-    const foot = make('div', 'product-art-foot');
-    foot.append(make('span', '', 'REALTRAINMOD'));
-    foot.append(make('span', '', item.sequence || ''));
-    art.append(foot);
     return art;
   }
-
   function metaList(item) {
     const list = make('dl', 'product-meta');
     const rows = [
